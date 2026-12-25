@@ -1,0 +1,29 @@
+flowchart TD
+    A([Mulai]) --> B[Manajer membuka halaman analisis Apriori]
+    B --> C[Memilih rentang tanggal analisis]
+    C --> D[Memasukkan nilai minimum support]
+    D --> E[Memasukkan nilai minimum confidence]
+    E --> F[Menekan tombol proses analisis]
+    F --> G[Sistem memvalidasi input]
+    G --> H{Input valid?}
+    H -->|Tidak| I[Sistem menampilkan pesan error]
+    I --> J[Manajer memperbaiki input]
+    J --> F
+    H -->|Ya| K[Sistem mengambil transaksi selesai pada rentang tanggal]
+    K --> L{Jumlah transaksi cukup?}
+    L -->|Tidak| M[Sistem menampilkan pesan transaksi kurang]
+    M --> N[Analisis dibatalkan]
+    N --> O([Selesai])
+    L -->|Ya| P[Sistem memfilter transaksi yang memiliki item menu]
+    P --> Q{Data item menu cukup?}
+    Q -->|Tidak| R[Sistem menampilkan pesan data kurang]
+    R --> S[Analisis dibatalkan]
+    S --> O
+    Q -->|Ya| T[Sistem menjalankan algoritma Apriori]
+    T --> U[Sistem menghitung frequent itemset]
+    U --> V[Sistem membentuk association rules]
+    V --> W[Sistem menyimpan hasil ke database]
+    W --> X[Sistem menampilkan hasil analisis]
+    X --> Y[Manajer melihat itemset, support, confidence, dan rule]
+    Y --> Z[Manajer mengunduh laporan PDF]
+    Z --> O

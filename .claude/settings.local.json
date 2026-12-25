@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -n \"casts\\\\|tanggal_transaksi\\\\|protected \\\\$\" /c/laragon/www/restoran/app/Models/Transaksi.php)"
+    ]
+  }
+}
